@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POS5 – Video-Präsentation</title>
+<meta name="description" content="POS5 Kassensoftware (2026) – Video-Präsentation (8:20 Min.): Touch-GUI im Browser, Mandantenfähigkeit, Button-Designer, EFT-Zahlung und lokale .NET-Hardwareanbindung.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="POS5 – Video-Präsentation (Kassensoftware 2026)">
+<meta property="og:description" content="Live-Demo der webbasierten Kassensoftware POS5: Touch-GUI, Themes, EFT-Zahlung, Administration, Button-Designer und Hardware-Integration (8:20 Min.).">
+<meta property="og:url" content="https://thomj73.github.io/pos5-showcase/video.html">
+<meta property="og:image" content="https://thomj73.github.io/pos5-showcase/img/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face{font-family:"ICCM2";src:local("ICCM2"),url("fonts/ICCM2a.ttf") format("truetype");font-weight:normal;font-style:normal}
+  :root{
+    --navy:#070d24; --navy2:#0e1a45; --blue:#1d4ed8; --cyan:#38bdf8;
+    --violet:#a78bfa; --green:#34d399; --text:#e8edff; --muted:#9fb0e0;
+    --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"Segoe UI",Inter,Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 600px at 85% -10%,rgba(56,189,248,.18),transparent 60%),
+      radial-gradient(800px 600px at -10% 110%,rgba(29,78,216,.35),transparent 60%),
+      linear-gradient(160deg,var(--navy),var(--navy2));
+    background-attachment:fixed;
+    line-height:1.5;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 24px 48px}
+  header.topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:#fff}
+  .brand .pos{
+    font-family:"ICCM2","Arial Black",Impact,sans-serif;
+    font-size:38px;line-height:1;letter-spacing:-.02em;
+    text-shadow:0 0 22px rgba(56,189,248,.55);
+  }
+  .brand .pos .sp{font-family:"Segoe UI",Arial,sans-serif;font-size:18px;white-space:pre;text-shadow:none}
+  .brand .sub{font-size:15px;color:var(--muted);font-weight:600}
+  nav.actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:600;
+    text-decoration:none;color:var(--text);
+    background:rgba(255,255,255,.08);border:1px solid var(--line);
+    transition:background .18s ease,border-color .18s ease,transform .15s ease;
+  }
+  .btn:hover{background:rgba(56,189,248,.18);border-color:var(--cyan);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,rgba(29,78,216,.7),rgba(56,189,248,.35));border-color:var(--cyan);color:#fff}
+
+  .title-block{margin-bottom:20px}
+  .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.12;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin-top:8px;font-size:16px;color:var(--muted);max-width:780px}
+
+  .player-shell{
+    border-radius:18px;overflow:hidden;
+    border:1px solid var(--line);
+    background:#030712;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.12);
+  }
+  .player-shell video{
+    display:block;width:100%;height:auto;max-height:76vh;
+    background:#000;
+  }
+
+  .meta-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin-top:16px;font-size:14.5px;color:var(--muted);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-block;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:600;
+    background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);
+  }
+
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin-top:26px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+  }
+  .card h2{font-size:17px;font-weight:700;margin-bottom:6px;color:#fff}
+  .card h2.c1{color:var(--cyan)}
+  .card h2.c2{color:var(--violet)}
+  .card h2.c3{color:var(--green)}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  footer.foot{
+    margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer.foot a{color:var(--cyan);text-decoration:none}
+  footer.foot a:hover{text-decoration:underline}
+
+  @media (max-width:780px){
+    .wrap{padding:20px 16px 36px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="pos">POS<span class="sp"> </span>5</span>
+      <span class="sub">Projekt-Portfolio · 2026</span>
+    </a>
+    <nav class="actions" aria-label="Navigation">
+      <a class="btn" href="index.html">← Projektübersicht (12 Seiten)</a>
+      <a class="btn" href="projektuebersicht.pdf">📄 PDF</a>
+      <a class="btn primary" href="video/pos5.mp4" download="POS5-Praesentation.mp4">⬇ MP4 herunterladen</a>
+    </nav>
+  </header>
+
+  <section class="title-block">
+    <div class="kicker">Video-Präsentation · 8:20 Min.</div>
+    <h1>POS5 <em>in Aktion</em></h1>
+    <p class="lead">Durchgang durch die webbasierte Kassensoftware: Touch-GUI, Hell-/Dunkel-Themes, EFT-Zahlung, Tagesabschluss, Mandanten-Vererbung, Button-Designer und lokale .NET-Hardwareanbindung.</p>
+  </section>
+
+  <main>
+    <div class="player-shell">
+      <video controls playsinline preload="metadata" poster="img/ecrdash.png">
+        <source src="video/pos5.mp4" type="video/mp4">
+        Ihr Browser unterstützt das HTML5-Video-Element nicht.
+        <a href="video/pos5.mp4">Video direkt herunterladen (MP4)</a>.
+      </video>
+    </div>
+
+    <div class="meta-bar">
+      <div class="chips">
+        <span class="chip">Python · Django 5</span>
+        <span class="chip">JavaScript · HTML/CSS · htmx</span>
+        <span class="chip">.NET 4.8 · OPOS · EFT</span>
+        <span class="chip">PostgreSQL · Docker</span>
+      </div>
+      <span>MP4 (H.264 / AAC) · 720p · 21,9 MB</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="c1">Touch-GUI &amp; Verkauf</h2>
+        <p>Konfigurierbare Button-Raster, parallele Warenkörbe, Geld-Schnellwahl je Währung, EFT-Zahlung sowie X-/Z-Tagesabschluss.</p>
+      </div>
+      <div class="card">
+        <h2 class="c2">Administration &amp; Mandanten</h2>
+        <p>Unternehmensbaum mit Vererbung, Button-Designer, Rabatt-Kampagnen, Rollen/Rechte, DataBridge (ODBC) und Logging.</p>
+      </div>
+      <div class="card">
+        <h2 class="c3">Hardware &amp; Architektur</h2>
+        <p>Browser-Frontend gekoppelt an den lokalen .NET-Windows-Dienst für Bondrucker, Schublade, Display und EFT-Terminals.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>POS5 · Thomas Jaisli – Systemdesign &amp; Full-Stack-Entwicklung</span>
+    <span><a href="index.html">HTML-Präsentation</a> · <a href="projektuebersicht.pdf">PDF-Übersicht</a> · <a href="https://github.com/ThomJ73/pos5-showcase">GitHub-Repository</a></span>
+  </footer>
+</div>
+</body>
+</html>

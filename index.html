@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>POS5 – Projektübersicht</title>
+<meta name="description" content="POS5 Kassensoftware (2026) – Projektübersicht: Touch-GUI im Browser, Python/Django, .NET-Hardwareanbindung, PostgreSQL und Docker.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="POS5 – Projektübersicht (Kassensoftware 2026)">
+<meta property="og:description" content="Interaktive 12-seitige Projektvorstellung und Video-Demo zur webbasierten Kassensoftware POS5.">
+<meta property="og:url" content="https://thomj73.github.io/pos5-showcase/">
+<meta property="og:image" content="https://thomj73.github.io/pos5-showcase/img/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   @font-face{font-family:"ICCM2";src:local("ICCM2"),url("fonts/ICCM2a.ttf") format("truetype");font-weight:normal;font-style:normal}
   @page { size: 1080px 1080px; margin: 0; }
@@ -130,10 +137,26 @@
   /* Titelseite: im PDF als fertiges Bild (img/cover.png, wird von export_pdf.ps1 erzeugt),
      weil LinkedIn Masken und Glow-Effekte nicht korrekt darstellt */
   .cover .flat{display:none;position:absolute;left:0;top:0;width:1080px;height:1080px}
-  @media print{ .cover > *:not(.flat){display:none!important} .cover .flat{display:block} }
+  .float-nav{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;gap:10px;
+             padding:8px;border-radius:999px;background:rgba(7,13,36,.88);
+             border:1px solid rgba(56,189,248,.45);backdrop-filter:blur(10px);
+             box-shadow:0 12px 32px rgba(0,0,0,.55)}
+  .float-nav a{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+               text-decoration:none;font-size:15px;font-weight:700;color:#fff;
+               transition:background .18s ease,transform .15s ease}
+  .float-nav a.vid{background:linear-gradient(135deg,rgba(29,78,216,.9),rgba(56,189,248,.55));
+                   border:1px solid var(--cyan)}
+  .float-nav a.pdf{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text)}
+  .float-nav a:hover{transform:translateY(-1px);filter:brightness(1.12)}
+  @media print{ .cover > *:not(.flat){display:none!important} .cover .flat{display:block} .float-nav{display:none!important} }
 </style>
 </head>
 <body>
+
+<nav class="float-nav" aria-label="Schnellzugriff">
+  <a class="vid" href="video.html">▶ Video-Präsentation (8:20)</a>
+  <a class="pdf" href="projektuebersicht.pdf">📄 PDF</a>
+</nav>
 
 <!-- ============ 1 · TITEL ============ -->
 <section class="page cover">
